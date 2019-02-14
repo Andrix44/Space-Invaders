@@ -11,10 +11,10 @@ except:
     subprocess.call([sys.executable, '-m', 'pip', 'install', 'pygame'])
     import pygame
 
-
-CYCLES_PER_FRAME = 2000000
-CYCLES_PER_HALF_FRAME = CYCLES_PER_FRAME / 2
+CLOCKSPEED = 2000000
 REFRESH_RATE = 60
+CYCLES_PER_FRAME = int(CLOCKSPEED / REFRESH_RATE)
+CYCLES_PER_HALF_FRAME = int(CYCLES_PER_FRAME / 2)
 
 class EmuCore():
     def __init__(self, path, cpudiag=False):
@@ -44,7 +44,7 @@ class EmuCore():
             cycle_tot += cycles
             cycle_var += cycles
 
-            if(cycle_var >= CYCLES_PER_HALF_FRAME - 32 and self.i8080.interrupt):  # Make sure the second interrupt gets called
+            if(cycle_var >= CYCLES_PER_HALF_FRAME - 19 and self.i8080.interrupt):  # Make sure the second interrupt gets called
                 if(interrupt_1):
                     self.interp.GenerateInterrupt(self.i8080, 1)
                     interrupt_1 = False
