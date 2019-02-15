@@ -10,6 +10,8 @@ class Intel8080:
         self.pc = self.sp = 0
         self.shift_hi = self.shift_lo = self.shift_offset = 0
         self.interrupt = False
+        self.input_byte_1 = 1
+        self.input_byte_2 = 0
 
         self.cpudiag = False
 
